@@ -62,11 +62,20 @@ CH.store = (() => {
 /**
  * Flashcard scheduling (Leitner boxes), the same rules as Nihongo Dojo:
  * a miss sends the card to box 0 and brings it back after 3 others; a hit moves it up one box.
- * Lower boxes are drawn more often: 8x, 4x, 2x (new cards), 1x, 0.5x.
+ * While some cards have never been answered, those come first, in random order, with weak cards
+ * from earlier sessions slipped in every few cards. Once every card has been seen, lower boxes
+ * are drawn more often: 8x, 4x, 2x, 1x, 0.5x.
  */
 CH.Deck = class {
-  constructor(name, ids) { this.name = name; this.ids = ids; this.boxes = { ...CH.store.boxes(name) }; this.retry = []; }
+  constructor(name, ids) { this.name = name; this.ids = ids; this.boxes = { ...CH.store.boxes(name) }; this.retry = this.carryOver(); }
   static weight(box) { return 8 / 2 ** box; }
+  unseen() { return this.ids.filter(id => this.boxes[id] == null); }
+  /** Weak cards from earlier sessions, worst first, spread out among the unseen ones. */
+  carryOver() {
+    if (!this.unseen().length) return [];
+    return this.ids.filter(id => this.boxes[id] <= 1).map(id => ({ id, sort: this.boxes[id] + Math.random() }))
+      .sort((a, b) => a.sort - b.sort).map(({ id }, i) => ({ id, wait: 4 * (i + 1) }));
+  }
   record(id, ok) {
     this.boxes[id] = ok ? Math.min((this.boxes[id] ?? 2) + 1, 4) : 0;
     CH.store.setBoxes(this.name, this.boxes);
@@ -75,8 +84,10 @@ CH.Deck = class {
   }
   next(current) {
     this.retry.forEach(r => r.wait--);
-    const due = this.retry.find(r => r.wait <= 0 && r.id !== current);
+    const due = this.retry.find(r => r.wait < 0 && r.id !== current);
     if (due) { this.retry = this.retry.filter(r => r !== due); return due.id; }
+    const fresh = this.unseen().filter(id => id !== current);
+    if (fresh.length) return fresh[Math.floor(Math.random() * fresh.length)];
     const pool = this.ids.filter(id => id !== current);
     const weights = pool.map(id => CH.Deck.weight(this.boxes[id] ?? 2));
     let r = Math.random() * weights.reduce((a, b) => a + b, 0);

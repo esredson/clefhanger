@@ -32,7 +32,9 @@ Correct answers per minute. Sessions under 30 seconds count as 30 seconds.
 | 0+ | 8+ | 14+ | 20+ | 28+ | 36+ |
 
 Each combination of exercise, clef and range has its own history and chart.
-Scheduling uses Leitner boxes (see `Deck` in `core.js`): a missed note returns after three others.
+Notes you have never answered come first, in random order, so you see all of them before any repeats.
+A missed note returns after three others, and weak notes from earlier sessions are slipped in every few cards.
+Once every note has been seen, Leitner boxes take over and weak notes come up more often (see `Deck` in `core.js`).
 
 ## Code
 

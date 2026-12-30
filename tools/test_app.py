@@ -15,8 +15,23 @@ GEO = """() => { const s = document.querySelector('.stage svg'), top = s.getBoun
   const ys = [...s.querySelectorAll(':scope > g:not(.note):not(.guide) > .staffline')].map(mid).sort((a, b) => b - a);
   const heads = [...s.querySelectorAll('.note .glyph')].map(mid);
   return { bottom: ys[0], step: (ys[0] - ys[4]) / 8, n: ys.length, heads } }"""
+# The deck on its own: all cards once before any repeats, misses back after three others, weak cards carried over.
+DECK = """() => { const ids = [...'abcdefghijklmnopq'], name = 'test/deck', out = {};
+  const play = (deck, n, ok) => { const shown = []; let last; for (let i = 0; i < n; i++) { last = deck.next(last); shown.push(last); deck.record(last, ok(i)); } return shown };
+  out.pass = play(new CH.Deck(name, ids), 17, () => true).join('');
+  CH.store.setBoxes(name, {}); out.miss = play(new CH.Deck(name, ids), 18, i => i !== 2).join('');
+  CH.store.setBoxes(name, { a: 0, b: 1, c: 3 }); out.carry = play(new CH.Deck(name, ids), 16, () => true).join('');
+  CH.store.clear(name, name); return out }"""
 with sync_playwright() as p:
     b = p.chromium.launch(); errors = []; seen = {}
+    pg = b.new_page(); pg.goto(URL)
+    for _ in range(50):
+        d = pg.evaluate(DECK); m = d["miss"]
+        assert len(set(d["pass"])) == 17, d
+        assert m[6] == m[2] and len(set(m)) == 17, d
+        assert d["carry"][4] == "a" and d["carry"][8] == "b", d
+        assert "c" not in d["carry"], d
+    pg.close()
     for look in ("classical", "rock", "jazz"):
         pg = b.new_page(viewport={"width": 360, "height": 740})
         pg.on("pageerror", lambda e: errors.append(str(e)))
