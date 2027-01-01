@@ -29,13 +29,21 @@ CH.staff = (() => {
     for (let p = 10; p <= pos; p += 2) out.push(p);
     return h('g', { class: cls }, out.map(p => line(x - (hw + 0.5) * g.space, x + (hw + 0.5) * g.space, g.y(p), g.space, p)));
   };
-  /** A note centred on x. cls colours it: ok, bad, ghost, new, learning. */
-  const note = (g, pos, x, cls = '', stem = true) => {
+  const width = name => CH.glyphs[CH.theme().glyphs][name].box[2];
+  /** A key signature starting at x: see music.js for key. bad = a letter to show in red. Widths are in staff spaces. */
+  const keyAdvance = key => key < 0 ? width('flat') * 1.02 : width('sharp') * 0.98;
+  const keyWidth = key => Math.abs(key) * keyAdvance(key);
+  const keySignature = (g, clef, key, x, cls = '', bad = null) => h('g', { class: 'keysig ' + cls },
+    CH.music.keyPositions(clef, key).map((pos, i) => glyph(key < 0 ? 'flat' : 'sharp', x + i * keyAdvance(key) * g.space, g.y(pos), g.space,
+      CH.music.note(clef, pos).letter === bad ? 'bad' : '')));
+  /** A note centred on x. cls colours it: ok, bad, ghost, new, learning. sign: sharp, flat or natural in front of it. */
+  const note = (g, pos, x, cls = '', stem = true, sign = null) => {
     const box = CH.glyphs[CH.theme().glyphs].head.box, sp = g.space, hw = box[2] / 2 * sp;
     const up = pos < 4, sx = up ? x + hw - 0.06 * sp : x - hw + 0.06 * sp, y = g.y(pos), t = up ? -1 : 1;
     return h('g', { class: 'note ' + cls },
       ledgers(g, pos, x),
-      glyph('head', x - hw, y, sp),
+      sign && glyph(sign, x - hw - (width(sign) + (pos < -1 || pos > 9 ? 0.62 : 0.3)) * sp, y, sp, 'sign ' + sign),
+      glyph('head', x - hw, y, sp, 'head'),
       stem && h('path', { d: `M${sx} ${y + t * 0.16 * sp}V${y + t * 3.4 * sp}`, class: 'stem', 'stroke-width': Math.max(1.2, (0.12 + CH.theme().bold) * sp) }));
   };
   /** A dynamics mark (pp to ff), used as the badge of a level. */
@@ -47,5 +55,5 @@ CH.staff = (() => {
   const svg = (width, height, label, ...kids) =>
     h('svg', { width, height, viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': label }, ...kids);
 
-  return { geo, lines, clef, clefWidth, ledgers, note, mark, svg, glyph };
+  return { geo, lines, clef, clefWidth, width, keyWidth, keySignature, ledgers, note, mark, svg, glyph };
 })();

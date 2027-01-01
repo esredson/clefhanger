@@ -16,22 +16,29 @@ instrument and level names:
 
 Choose a clef (treble, bass, alto, tenor), then an exercise:
 
-- **Name the note**: a note appears on the staff, tap its letter (A to G).
+- **Name the note**: a note appears on the staff, play it on the piano, in the right octave.
+  The eye button hides or shows the names on the keys, and the app remembers your choice.
 - **Place the note**: a letter and octave appear (C4 is middle C), tap its line or space.
   Hold and slide to adjust before letting go.
 
-Notes can stay on the staff or go up to two ledger lines above and below.
+Options:
+
+- **Ledger lines**: notes go up to two ledger lines above and below. The piano then scrolls sideways;
+  the strip on top of it shows which part you are looking at.
+- **Key signatures** (*Name the note* only): up to seven sharps or flats, changing every six notes.
+- **Accidentals** (*Name the note* only): a sharp, flat or natural in front of some notes, about four in ten.
 
 ## Levels
 
 Correct answers per minute. Sessions under 30 seconds count as 30 seconds.
-*Place the note* needs 20% less, because aiming takes longer.
+Aiming takes time, so both exercises need 20% less than this table. Key signatures and accidentals
+take off another 10 points each.
 
 | pp | p | mp | mf | f | ff |
 |---|---|---|---|---|---|
 | 0+ | 8+ | 14+ | 20+ | 28+ | 36+ |
 
-Each combination of exercise, clef and range has its own history and chart.
+Each combination of exercise, clef and options has its own history and chart.
 Notes you have never answered come first, in random order, so you see all of them before any repeats.
 A missed note returns after three others, and weak notes from earlier sessions are slipped in every few cards.
 Once every note has been seen, Leitner boxes take over and weak notes come up more often (see `Deck` in `core.js`).
@@ -47,6 +54,7 @@ asks for no permissions. To see it while editing, open `assets/index.html` in a 
 | `js/core.js` | storage, flashcard deck, score and levels |
 | `js/music.js` | clefs, ranges, positions to notes |
 | `js/staff.js`, `js/chart.js` | drawing |
+| `js/piano.js` | the keyboard |
 | `js/themes.js`, `css/themes.css` | the three looks |
 | `js/app.js` | home, results, navigation |
 | `js/features/` | one file per exercise |

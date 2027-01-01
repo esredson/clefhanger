@@ -3,26 +3,24 @@
   --bg:#C9DAC6; --ink:#16231B; --soft:#43564A; --card:#FCFCF6; --card-ink:#16231B; --card-soft:#56665B;
   --edge:#16231B; --edge-w:1px; --accent:#7A1C36; --on-accent:#FFF; --sel:#16231B; --on-sel:#FCFCF6; --ok:#1C7343; --bad:#C0202E;
   --display:"Bodoni Moda",Didot,serif; --body:"EB Garamond",Georgia,serif; --size:18px; --bold:700; --dw:600;
-  --title:clamp(46px,14.5vw,68px); --h2:23px; --r:3px; --key-r:2px 2px 12px 12px; --track:-.02em; --shadow:none;
+  --title:clamp(46px,14.5vw,68px); --h2:23px; --r:3px; --key-r:4px; --key-line:1px; --black:#16231B; --felt:#7A1C36; --knob:99px; --track:-.02em; --shadow:none;
 }
 [data-look=rock] {
   --bg:#FFD60A; --ink:#0C0A09; --soft:#4A3F0A; --card:#FFF; --card-ink:#0C0A09; --card-soft:#57524D;
   --edge:#0C0A09; --edge-w:3px; --accent:#D3122A; --on-accent:#FFF; --sel:#0C0A09; --on-sel:#FFD60A; --ok:#0F7A3D; --bad:#D3122A;
   --display:Anton,Impact,sans-serif; --body:Barlow,Arial,sans-serif; --size:16px; --bold:700; --dw:400;
-  --title:clamp(56px,18.5vw,86px); --h2:22px; --r:0; --key-r:0; --track:-.005em; --shadow:5px 5px 0 #0C0A09;
+  --title:clamp(56px,18.5vw,86px); --h2:22px; --r:0; --key-r:0px; --key-line:3px; --black:#0C0A09; --felt:#D3122A; --knob:0; --track:-.005em; --shadow:5px 5px 0 #0C0A09;
 }
 [data-look=jazz] {
   --bg:#1B3A73; --ink:#FFF3DC; --soft:#C3CFE8; --card:#FFF3DC; --card-ink:#14233F; --card-soft:#566079;
   --edge:#FFF3DC; --edge-w:0px; --accent:#F58B3C; --on-accent:#14233F; --sel:#0B1B3B; --on-sel:#FFF3DC; --ok:#147256; --bad:#C2321D;
   --display:Jost,Futura,sans-serif; --body:Jost,Futura,sans-serif; --size:16.5px; --bold:700; --dw:800;
-  --title:clamp(50px,16vw,76px); --h2:21px; --r:16px; --key-r:999px; --track:-.045em; --shadow:none;
+  --title:clamp(50px,16vw,76px); --h2:21px; --r:16px; --key-r:8px; --key-line:1.5px; --black:#14233F; --felt:#F58B3C; --knob:99px; --track:-.045em; --shadow:none;
 }
 /* What makes each one itself */
 [data-look=classical] .card{box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px #16231B55}
 [data-look=classical] .title{text-align:center}
 [data-look=rock] .title{transform:rotate(-3deg);transform-origin:0 100%;margin-top:26px}
 [data-look=rock] .primary{box-shadow:var(--shadow)}
-[data-look=rock] .keys button{background:var(--ink);color:#FFF}
 [data-look=jazz] .title{text-transform:lowercase}
 [data-look=jazz] .hero{color:var(--accent)}
-[data-look=jazz] .keys button{background:var(--card)}

@@ -16,6 +16,8 @@ CH.h = function (tag, attrs, ...kids) {
 
 CH.ICONS = {
   back: 'M15 5l-7 7 7 7', check: 'M5 13l5 5 9-11', cross: 'M6 6l12 12M18 6L6 18', next: 'M9 5l7 7-7 7',
+  eye: 'M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 100 6 3 3 0 000-6z',
+  eyeOff: 'M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 100 6 3 3 0 000-6zM4.500 20.500l15-17',
   sound: 'M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11',
   mute: 'M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5',
 };
@@ -69,7 +71,7 @@ CH.store = (() => {
 CH.Deck = class {
   constructor(name, ids) { this.name = name; this.ids = ids; this.boxes = { ...CH.store.boxes(name) }; this.retry = this.carryOver(); }
   static weight(box) { return 8 / 2 ** box; }
-  unseen() { return this.ids.filter(id => this.boxes[id] == null); }
+  unseen(ids = this.ids) { return ids.filter(id => this.boxes[id] == null); }
   /** Weak cards from earlier sessions, worst first, spread out among the unseen ones. */
   carryOver() {
     if (!this.unseen().length) return [];
@@ -82,13 +84,14 @@ CH.Deck = class {
     this.retry = this.retry.filter(r => r.id !== id);
     if (!ok) this.retry.push({ id, wait: 3 });
   }
-  next(current) {
+  /** ids: what to draw from now. allowed: what a returning card may be (some only fit certain key signatures). */
+  next(current, ids = this.ids, allowed = ids) {
     this.retry.forEach(r => r.wait--);
-    const due = this.retry.find(r => r.wait < 0 && r.id !== current);
+    const due = this.retry.find(r => r.wait < 0 && r.id !== current && allowed.includes(r.id));
     if (due) { this.retry = this.retry.filter(r => r !== due); return due.id; }
-    const fresh = this.unseen().filter(id => id !== current);
+    const fresh = this.unseen(ids).filter(id => id !== current);
     if (fresh.length) return fresh[Math.floor(Math.random() * fresh.length)];
-    const pool = this.ids.filter(id => id !== current);
+    const pool = ids.filter(id => id !== current);
     const weights = pool.map(id => CH.Deck.weight(this.boxes[id] ?? 2));
     let r = Math.random() * weights.reduce((a, b) => a + b, 0);
     for (let i = 0; i < pool.length; i++) if ((r -= weights[i]) <= 0) return pool[i];

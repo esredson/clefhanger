@@ -57,10 +57,17 @@ h3{font-size:1em;font-weight:var(--bold);margin-bottom:8px}
 .option[aria-pressed=true] .sub{color:inherit}
 .grid4 .option{padding:8px 4px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
 .grid4 svg{max-width:100%}
-.slim .option{text-align:center}
+.switches{padding:4px 16px}
+.switch{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:7px 0;text-align:left;line-height:1.2}
+.switch+.switch{border-top:1px solid color-mix(in srgb,var(--card-ink) 18%,transparent)}
+.switch strong,.switch .sub{display:block;line-height:1.2}
+.switch i{flex:none;width:48px;height:28px;border:2px solid var(--card-ink);border-radius:var(--knob);padding:3px;transition:background-color .15s}
+.switch i::before{content:"";display:block;width:18px;height:18px;border-radius:var(--knob);background:var(--card-ink);transition:transform .15s}
+.switch[aria-checked=true] i{background:var(--accent);border-color:var(--accent)}
+.switch[aria-checked=true] i::before{background:var(--on-accent);transform:translateX(20px)}
 .primary{height:62px;background:var(--accent);color:var(--on-accent);border-radius:var(--r);font:var(--dw) 25px/1 var(--display);margin-top:4px}
 .quiet{height:54px;border:max(1.5px,var(--edge-w)) solid var(--ink);border-radius:var(--r);font-weight:var(--bold);padding:0 18px}
-.primary:active,.option:active,.quiet:active,.keys button:active{transform:translateY(2px)}
+.primary:active,.option:active,.quiet:active{transform:translateY(2px)}
 .setup section{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .setup section>.sub{margin-top:-12px}
 .text{align-self:center;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px;color:var(--soft)}
@@ -94,9 +101,12 @@ svg{display:block}
 
 /* Practice: one screen, never scrolls */
 .practice{height:100vh;height:100dvh;max-width:560px;margin:0 auto;padding:10px 14px 16px;display:flex;flex-direction:column;gap:12px}
-.stop{height:44px;padding:0 16px;border:max(1.5px,var(--edge-w)) solid var(--ink);border-radius:var(--r);font-weight:var(--bold)}
+.stop{height:44px;padding:0 14px;border:max(1.5px,var(--edge-w)) solid var(--ink);border-radius:var(--r);font-weight:var(--bold)}
 .time{flex:1;font:var(--dw) 26px/1 var(--display);font-variant-numeric:tabular-nums lining-nums}
-.tally{display:flex;gap:12px;font-size:1.15em;font-variant-numeric:lining-nums}
+.practice .bar{gap:10px}
+.tools{display:flex;margin-right:-8px}
+.tools .round{width:40px}
+.tally{display:flex;gap:10px;font-size:1.15em;font-variant-numeric:lining-nums}
 .tally span{display:flex;align-items:center;gap:4px}
 .score{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 0 12px;overflow:hidden}
 .prompt{text-align:center;font:var(--dw) 58px/1 var(--display);font-variant-numeric:lining-nums;padding-bottom:6px}
@@ -106,10 +116,31 @@ svg{display:block}
 .placing{touch-action:none;cursor:pointer}
 .say{height:30px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:1.12em;color:var(--card-soft);font-variant-numeric:lining-nums}
 .say.ok{color:var(--ok);font-weight:var(--bold)}.say.bad{color:var(--bad);font-weight:var(--bold)}
-.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.keys button{height:clamp(68px,14vh,104px);background:var(--card);color:var(--card-ink);border:var(--edge-w) solid var(--edge);border-radius:var(--key-r);font:var(--dw) 28px/1 var(--display)}
-.keys button.ok,[data-look] .keys button.ok{background:var(--ok);border-color:var(--ok);color:#FFF}
-.keys button.bad,[data-look] .keys button.bad{background:var(--bad);border-color:var(--bad);color:#FFF}
+.keysig.fresh{color:var(--accent)}.glyph.bad{color:var(--bad)}
+
+/* Piano. The coloured felt strip also shows which part of the keyboard is on screen. */
+.piano{margin:0 -14px;flex:none}
+.felt{height:6px;background:color-mix(in srgb,var(--felt) 28%,transparent);overflow:hidden}
+.felt i{display:block;height:100%;background:var(--felt)}
+.scroller{overflow:hidden;scrollbar-width:none}
+.scroller::-webkit-scrollbar{display:none}
+.piano:not(.scrolls) .bed{overflow:hidden}
+.piano:not(.scrolls) .cut>span{visibility:hidden}
+.bed span{transition:opacity .2s}
+.bed .ok>span,.bed .bad>span{transition:none}
+.nameless button:not(.ok):not(.bad)>span{opacity:0}
+.scrolls .scroller{overflow-x:auto;touch-action:pan-x}
+.bed{position:relative;height:clamp(136px,26vh,216px)}
+.bed button{position:absolute;top:0;touch-action:inherit;display:flex;align-items:flex-end;justify-content:center}
+.bed .white{height:100%;background:var(--card);color:var(--card-ink);border:solid var(--card-ink);border-width:0 var(--key-line) var(--key-line) 0;border-radius:0 0 var(--key-r) var(--key-r);font:var(--dw) 20px/1 var(--display);font-variant-numeric:lining-nums;padding-bottom:12px}
+.bed .black{height:61%;background:var(--black);border-radius:0 0 var(--key-r) var(--key-r);z-index:1}
+.bed .black>span{display:grid;gap:3px;padding-bottom:9px;text-align:center;font:var(--bold) 12px/1 var(--body);color:color-mix(in srgb,var(--card) 78%,var(--black))}
+.bed .black.ok>span,.bed .black.bad>span{color:#FFF}
+.bed .black::after{content:"";position:absolute;inset:0 -8% -4%}
+.bed .white:active{background:color-mix(in srgb,var(--card) 82%,var(--card-ink))}
+.bed .black:active{background:color-mix(in srgb,var(--black) 70%,var(--card))}
+.bed button.ok{background:var(--ok);color:#FFF}
+.bed button.bad{background:var(--bad);color:#FFF}
 
 /* Result */
 .result{padding-top:32px}
@@ -120,5 +151,7 @@ dt{color:var(--card-soft)}
 dd{font-weight:var(--bold);font-variant-numeric:lining-nums}
 dl div:first-child dd{font-size:1.5em;line-height:1}
 .goal{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;line-height:1.2;margin-top:12px;font-variant-numeric:lining-nums}
+@media(max-width:380px){.practice .bar{gap:7px}.stop{padding:0 10px}.time{font-size:24px}}
+@media(max-width:350px){.time{font-size:21px}.tally{font-size:1em;gap:7px}.tools .round{width:34px}}
 @media(min-width:700px){.themes{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

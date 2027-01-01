@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
-WANTED = dict(gClef=0xE050, cClef=0xE05C, fClef=0xE062, head=0xE0A4,
+WANTED = dict(gClef=0xE050, cClef=0xE05C, fClef=0xE062, head=0xE0A4, sharp=0xE262, flat=0xE260, natural=0xE261,
               pp=0xE52B, p=0xE520, mp=0xE52C, mf=0xE52D, f=0xE522, ff=0xE52F)
 out = {}
 for name, path in zip(("engraved", "handwritten"), sys.argv[1:3]):
